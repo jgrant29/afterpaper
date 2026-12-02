@@ -846,6 +846,8 @@ document.addEventListener('input', e => { const t = e.target;
   if (m) { S.rs[m] = t.value; document.getElementById('kit').innerHTML = kitHTML(); } });
 document.addEventListener('submit', e => { e.preventDefault();
   if (e.target.id === 'repForm') { const v = document.getElementById('repText').value.trim(); if (!v) return; (S.reports[S.spec] = S.reports[S.spec] || []).push(v); render(); toast('Thanks. A reviewer will check it.'); } });
+// When shown inside a portfolio viewer, Esc asks the page around it to close the viewer.
+if (window.parent !== window) document.addEventListener('keydown', e => { if (e.key === 'Escape') parent.postMessage('close-viewer', '*'); });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ROUTES.includes(h) && h !== S.view) { S.view = h; render(); window.scrollTo({ top:0 }); } });
 { const h = location.hash.slice(1); if (ROUTES.includes(h)) S.view = h; }
 document.getElementById('themeBtn').textContent = matchMedia('(prefers-color-scheme: dark)').matches ? 'Light' : 'Dark';
