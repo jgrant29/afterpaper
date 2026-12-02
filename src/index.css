@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+/* Afterpaper. Layout: a herbarium. White sheets on a white table; each paper is pressed, taped and labelled.
+   Color tokens live in CSS variables so light and dark themes swap in one place; Tailwind reads them through @theme. */
+:root {
+  --paper:#ffffff; --paper-2:#faf8f6; --rule:#e7e1dd; --rule-strong:#c9bfb9;
+  --ink:#2a1d1e; --ink-2:#6e5e5a; --pen:#2b4ea2;
+  --moss:#0a4b04; --on-moss:#ffffff; --marigold:#eb720a; --on-marigold:#2a1d1e; --rust:#a8410f;
+  --plum:#783868; --on-plum:#ffffff; --petal-blue:#0558b0; --on-petal-blue:#ffffff; --crimson:#ae1717;
+  --wa-sky-1:#add1f3; --wa-sky-2:#d7cdf2; --wa-orchid-1:#f1bfe4; --wa-orchid-2:#f8def9; --wa-apricot-1:#fec99a; --wa-apricot-2:#f9b8a0;
+  --wa-sage-1:#cddc98; --wa-sage-2:#e2e6bf; --wa-lilac-1:#d9b2e0; --wa-lilac-2:#efdcf1; --wa-frost-1:#bfcbef; --wa-frost-2:#d9e6f4;
+  --wa-blush-1:#f4bdb8; --wa-blush-2:#f6ddd0; --wa-lemon-1:#fff09a; --wa-lemon-2:#fff8cf;
+  --wash-opacity:.85; --wash-blend:multiply;
+  --tape:rgba(236,228,210,.82); --tape-edge:rgba(190,176,150,.5);
+  --sheet-shadow:0 1px 0 var(--rule), 0 12px 26px -20px rgba(60,30,40,.35);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper:#17151a; --paper-2:#1e1b21; --rule:#322d36; --rule-strong:#4a434e; --ink:#f1ebe6; --ink-2:#b8ada9; --pen:#a4b8ff;
+  --moss:#b4ce4e; --on-moss:#17151a; --marigold:#f2a14a; --on-marigold:#17151a; --rust:#f2a14a; --plum:#e9b1d6; --on-plum:#17151a; --petal-blue:#7cc0f3; --on-petal-blue:#17151a; --crimson:#ff7a7a;
+  --wa-sky-1:#1f4a78; --wa-sky-2:#3a3470; --wa-orchid-1:#6a2e5e; --wa-orchid-2:#4a2448; --wa-apricot-1:#7a4318; --wa-apricot-2:#6e2f22;
+  --wa-sage-1:#4a5a1e; --wa-sage-2:#3a4020; --wa-lilac-1:#5a2f66; --wa-lilac-2:#3e2a46; --wa-frost-1:#2e3d74; --wa-frost-2:#25364a;
+  --wa-blush-1:#6e2e2c; --wa-blush-2:#4e2e26; --wa-lemon-1:#5e5418; --wa-lemon-2:#463f1c;
+  --wash-opacity:.75; --wash-blend:screen; --tape:rgba(120,108,92,.5); --tape-edge:rgba(160,146,120,.35);
+  --sheet-shadow:0 1px 0 var(--rule), 0 12px 26px -20px rgba(0,0,0,.7); color-scheme:dark; } }
+:root[data-theme="dark"] {
+  --paper:#17151a; --paper-2:#1e1b21; --rule:#322d36; --rule-strong:#4a434e; --ink:#f1ebe6; --ink-2:#b8ada9; --pen:#a4b8ff;
+  --moss:#b4ce4e; --on-moss:#17151a; --marigold:#f2a14a; --on-marigold:#17151a; --rust:#f2a14a; --plum:#e9b1d6; --on-plum:#17151a; --petal-blue:#7cc0f3; --on-petal-blue:#17151a; --crimson:#ff7a7a;
+  --wa-sky-1:#1f4a78; --wa-sky-2:#3a3470; --wa-orchid-1:#6a2e5e; --wa-orchid-2:#4a2448; --wa-apricot-1:#7a4318; --wa-apricot-2:#6e2f22;
+  --wa-sage-1:#4a5a1e; --wa-sage-2:#3a4020; --wa-lilac-1:#5a2f66; --wa-lilac-2:#3e2a46; --wa-frost-1:#2e3d74; --wa-frost-2:#25364a;
+  --wa-blush-1:#6e2e2c; --wa-blush-2:#4e2e26; --wa-lemon-1:#5e5418; --wa-lemon-2:#463f1c;
+  --wash-opacity:.75; --wash-blend:screen; --tape:rgba(120,108,92,.5); --tape-edge:rgba(160,146,120,.35);
+  --sheet-shadow:0 1px 0 var(--rule), 0 12px 26px -20px rgba(0,0,0,.7); color-scheme:dark; }
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-pen: var(--pen);
+  --color-moss: var(--moss);
+  --color-on-moss: var(--on-moss);
+  --color-marigold: var(--marigold);
+  --color-on-marigold: var(--on-marigold);
+  --color-rust: var(--rust);
+  --color-plum: var(--plum);
+  --color-on-plum: var(--on-plum);
+  --color-petal: var(--petal-blue);
+  --color-on-petal: var(--on-petal-blue);
+  --color-crimson: var(--crimson);
+  --shadow-sheet: var(--sheet-shadow);
+  --font-display: "Libre Caslon Text", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-type: "Courier Prime", "Courier New", ui-monospace, monospace;
+  --font-hand: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+}
+
+@layer base {
+  body { @apply m-0 bg-paper font-sans text-ink text-[16px] leading-[25px]; }
+  a { @apply text-petal underline-offset-[3px] decoration-1; }
+  :focus-visible { outline: 2px solid var(--petal-blue); outline-offset: 2px; }
+  h1, h2, h3 { @apply m-0 font-display font-normal text-balance tracking-[-.005em]; }
+  select, input[type="text"], textarea { @apply rounded-[3px] border border-rule-strong bg-paper px-3 py-2 font-sans text-[15px] leading-[22px] text-ink; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+}
+
+/* A few primitives that repeat everywhere. Everything else is utility classes in the components. */
+@layer components {
+  .label { @apply font-type text-[13px] leading-[18px] tracking-[.01em] text-ink-2; }
+  .hand { @apply font-hand text-[26px] leading-[1.05] text-pen; }
+  .btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded border-0 px-[18px] py-[11px] font-sans text-[15px] font-semibold leading-5 no-underline active:translate-y-px; }
+  .btn-primary { @apply bg-moss text-on-moss; }
+  .btn-secondary { @apply bg-paper text-ink shadow-[inset_0_0_0_1px_var(--rule-strong)]; }
+  .btn-ghost { @apply bg-transparent px-0 text-ink underline decoration-rule-strong underline-offset-4; }
+  .btn-sm { @apply px-3 py-[7px] text-sm; }
+  .btn[aria-pressed="true"] { @apply bg-ink text-paper shadow-none; }
+  .tag { @apply inline-flex items-center gap-[7px] justify-self-start whitespace-nowrap font-type text-[13px] leading-[18px] text-ink; }
+  .tag::before { content: ""; @apply size-[7px] flex-none rounded-full bg-ink-2; }
+  .tag.ok::before { @apply bg-moss; }
+  .tag.author::before { @apply bg-plum; }
+  .tag.student::before { @apply bg-marigold; }
+  .museum { @apply grid gap-1.5 border border-rule-strong bg-paper px-3 py-2.5; }
+  .museum-row { @apply flex justify-between gap-3 font-type text-[12px] leading-4 text-ink-2; }
+  .museum-row > span:last-child { @apply whitespace-nowrap text-right; }
+  .need { @apply grid border-t border-rule-strong; }
+  .need > div { @apply grid grid-cols-[180px_minmax(0,1fr)] items-baseline gap-4 border-b border-rule py-[11px] text-[15px] leading-[23px]; }
+  .need b { @apply font-type text-[13px] font-normal leading-5 text-ink-2; }
+  .need.narrow > div { @apply grid-cols-1 gap-0.5; }
+  @media (max-width: 620px) { .need > div { @apply grid-cols-1 gap-0.5; } }
+  .note { @apply justify-self-start text-[13px] leading-[19px] text-ink-2; }
+  .press svg { @apply block h-full w-full; }
+}
